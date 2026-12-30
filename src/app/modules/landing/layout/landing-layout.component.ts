@@ -94,7 +94,7 @@ export class LandingLayoutComponent {
 
     @HostListener('window:resize')
     onResize(): void {
-        if (this.menuOpen && window.innerWidth >= 960) {
+        if (this.menuOpen && window.innerWidth >= 1100) {
             this.closeMenu();
         }
     }
