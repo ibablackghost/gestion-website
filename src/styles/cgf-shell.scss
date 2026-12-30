@@ -620,6 +620,41 @@ landing-layout {
     color: var(--cgf-blue-dark);
 }
 
+.cgf-mobile-nav__country-label {
+    margin-top: 1.35rem;
+}
+
+.cgf-mobile-nav__countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.cgf-mobile-nav__countries a {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem .75rem;
+    border: 1px solid var(--cgf-line);
+    color: var(--cgf-ink);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cgf-mobile-nav__countries img {
+    width: 30px;
+    height: 20px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #162c5b18, 0 2px 4px #162c5b14;
+}
+
+.cgf-mobile-nav__countries a[aria-current],
+.cgf-mobile-nav__countries a:hover {
+    border-color: var(--cgf-blue-dark);
+    color: var(--cgf-blue-dark);
+}
+
 .cgf-mobile-nav__foot {
     margin-top: auto;
     padding-top: 2rem;

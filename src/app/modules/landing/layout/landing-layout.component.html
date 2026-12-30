@@ -127,6 +127,21 @@
                             >
                         }
                     </div>
+
+                    <p class="cgf-mobile-nav__label cgf-mobile-nav__country-label">Votre pays</p>
+                    <nav class="cgf-mobile-nav__countries" aria-label="Choisir votre pays">
+                        @for (item of countries; track item.code) {
+                            <a
+                                [routerLink]="['/', item.path]"
+                                [title]="item.name"
+                                [attr.aria-current]="country() === item.code ? 'true' : null"
+                                (click)="closeMenu()"
+                            >
+                                <img [src]="'images/flags/' + item.code + '.svg'" [alt]="item.name" width="30" height="20" />
+                                <span>{{ item.name }}</span>
+                            </a>
+                        }
+                    </nav>
                 </div>
 
                 <div class="cgf-mobile-nav__foot">
