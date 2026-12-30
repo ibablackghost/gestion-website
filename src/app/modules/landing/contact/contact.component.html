@@ -1,0 +1,197 @@
+<article class="cgf-page cgf-contact">
+    <header class="cgf-page-hero cgf-contact-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true">
+            <img src="images/cgf/jumbo.jpg" alt="" />
+        </div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb">Contact</p>
+            <h1 class="cgf-page-hero__title cgf-display">Contactez-nous</h1>
+            <p class="cgf-page-hero__lead">
+                Une question sur nos fonds, l’épargne ou un partenariat ? Nos
+                équipes à Dakar et Abidjan vous répondent.
+            </p>
+            <div class="cgf-presentation-hero__actions">
+                <a class="cgf-presentation-hero__btn" href="#message">
+                    Envoyer un message
+                    <mat-icon
+                        class="icon-size-5"
+                        [svgIcon]="'heroicons_mini:arrow-long-right'"
+                    ></mat-icon>
+                </a>
+                <a class="cgf-presentation-hero__link" href="#bureaux">
+                    Nos bureaux
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-presentation-intro">
+                <div>
+                    <p class="cgf-presentation-kicker">Échanger</p>
+                    <h2 class="cgf-page-title cgf-display">
+                        Parlons de vos objectifs d’épargne
+                    </h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <div class="cgf-page-copy">
+                    <p>
+                        Particuliers, entreprises ou institutionnels : écrivez-nous
+                        ou contactez directement l’implantation la plus proche.
+                        Nous vous orientons vers la solution adaptée.
+                    </p>
+                    <div class="cgf-contact-quick">
+                        <a [href]="'mailto:' + email">{{ email }}</a>
+                        <a
+                            [href]="linkedIn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >LinkedIn</a
+                        >
+                        <a
+                            [href]="facebook"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >Facebook</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section
+        id="bureaux"
+        class="cgf-page-section cgf-page-section--muted"
+    >
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div>
+                <p class="cgf-presentation-kicker">Implantations</p>
+                <h2 class="cgf-page-title cgf-display">Nos bureaux</h2>
+                <span class="cgf-accent" aria-hidden="true"></span>
+            </div>
+            <div class="cgf-contact-offices">
+                @for (office of offices; track office.city; let i = $index) {
+                    <article class="cgf-contact-office">
+                        <span>0{{ i + 1 }}</span>
+                        <p class="cgf-contact-office__country">
+                            {{ office.country }}
+                        </p>
+                        <h3 class="cgf-display">{{ office.city }}</h3>
+                        <p>{{ office.address }}</p>
+                        <div class="cgf-contact-office__links">
+                            @for (phone of office.phones; track phone.href) {
+                                <a [href]="phone.href">{{ phone.label }}</a>
+                            }
+                            <a [href]="'mailto:' + office.email">{{
+                                office.email
+                            }}</a>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section id="message" class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-contact-panel">
+                <div class="cgf-contact-panel__intro">
+                    <p class="cgf-presentation-kicker">Message</p>
+                    <h2 class="cgf-page-title cgf-display">
+                        Envoyer un message
+                    </h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                    <p>
+                        Remplissez le formulaire : votre client mail s’ouvrira
+                        pour finaliser l’envoi vers {{ email }}.
+                    </p>
+                </div>
+
+                <form
+                    class="cgf-contact-form"
+                    (ngSubmit)="submit()"
+                    #contactForm="ngForm"
+                >
+                    <label>
+                        <span>Prénom & Nom</span>
+                        <input
+                            type="text"
+                            name="name"
+                            [(ngModel)]="form.name"
+                            required
+                            autocomplete="name"
+                            placeholder="Votre nom"
+                        />
+                    </label>
+                    <label>
+                        <span>Adresse e-mail</span>
+                        <input
+                            type="email"
+                            name="email"
+                            [(ngModel)]="form.email"
+                            required
+                            autocomplete="email"
+                            placeholder="exemple@mail.com"
+                        />
+                    </label>
+                    <label>
+                        <span>Objet</span>
+                        <select
+                            name="subject"
+                            [(ngModel)]="form.subject"
+                            required
+                        >
+                            <option value="" disabled>Choisir un objet</option>
+                            @for (s of subjects; track s) {
+                                <option [value]="s">{{ s }}</option>
+                            }
+                        </select>
+                    </label>
+                    <label>
+                        <span>Votre message</span>
+                        <textarea
+                            name="message"
+                            rows="6"
+                            [(ngModel)]="form.message"
+                            required
+                            placeholder="Décrivez votre demande…"
+                        ></textarea>
+                    </label>
+
+                    <button type="submit" [disabled]="contactForm.invalid">
+                        Envoyer le message
+                        <mat-icon
+                            class="icon-size-4"
+                            [svgIcon]="'heroicons_mini:arrow-long-right'"
+                        ></mat-icon>
+                    </button>
+
+                    @if (sent) {
+                        <p class="cgf-contact-form__ok">
+                            Votre client mail va s’ouvrir pour finaliser
+                            l’envoi.
+                        </p>
+                    }
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark cgf-presentation-cta">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Continuer la visite</h2>
+            <p class="cgf-page-lead">
+                Découvrez nos fonds, notre équipe et nos solutions
+                d’épargne.
+            </p>
+            <div class="cgf-presentation-cta__row">
+                <a routerLink="/fonds">Nos FCP</a>
+                <a routerLink="/equipe">L’équipe</a>
+                <a routerLink="/particuliers">Particuliers</a>
+                <a routerLink="/institutionnels">Institutionnels</a>
+            </div>
+        </div>
+    </section>
+</article>

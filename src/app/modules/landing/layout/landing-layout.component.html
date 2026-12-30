@@ -1,0 +1,211 @@
+<div class="cgf-site">
+    <header
+        class="cgf-header"
+        [ngClass]="{ 'is-scrolled': scrolled, 'is-menu-open': menuOpen }"
+    >
+        <app-market-ticker></app-market-ticker>
+
+        <div class="cgf-header__bar">
+            <a class="cgf-logo" routerLink="/home" (click)="closeMenu()">
+                <img
+                    src="images/cgf/logo.png"
+                    alt="CGF Gestion"
+                    width="120"
+                    height="64"
+                />
+            </a>
+
+            <nav class="cgf-nav cgf-nav--desktop" aria-label="Principal">
+                @for (item of mainNav; track item.id) {
+                    <a
+                        class="cgf-nav-link"
+                        [class.is-active]="isCurrent(item)"
+                        [routerLink]="item.path"
+                        >{{ item.label }}</a
+                    >
+                }
+            </nav>
+
+            <div class="cgf-header-tools cgf-nav--desktop">
+                <nav class="cgf-countries" aria-label="Choisir votre pays">
+                    @for (item of countries; track item.code) {
+                        <a [routerLink]="['/', item.path]" [title]="item.name"
+                           [attr.aria-current]="country() === item.code ? 'true' : null">
+                            <img [src]="'images/flags/' + item.code + '.svg'" [alt]="item.name" width="30" height="20" />
+                        </a>
+                    }
+                </nav>
+                <div class="cgf-audience-menu">
+                <button type="button" class="cgf-audience-menu__trigger">
+                    Votre espace
+                    <mat-icon class="icon-size-4" [svgIcon]="'heroicons_mini:chevron-down'"></mat-icon>
+                </button>
+                <div class="cgf-audience-menu__panel">
+                    @for (item of audienceItems; track item.id) {
+                    <a
+                        class="cgf-nav-link"
+                        [class.is-active]="isCurrent(item)"
+                        [routerLink]="item.path"
+                        >{{ item.label }}</a
+                    >
+                    }
+                </div>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                class="cgf-burger"
+                (click)="toggleMenu()"
+                [attr.aria-expanded]="menuOpen"
+                aria-controls="cgf-mobile-menu"
+                aria-label="Ouvrir le menu"
+            >
+                <span class="cgf-burger__lines" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </span>
+            </button>
+        </div>
+    </header>
+
+    @if (menuOpen) {
+        <div class="cgf-mobile-nav" id="cgf-mobile-menu" role="dialog" aria-modal="true">
+            <div class="cgf-mobile-nav__sheet">
+                <div class="cgf-mobile-nav__top">
+                    <a
+                        class="cgf-logo"
+                        routerLink="/home"
+                        (click)="closeMenu()"
+                    >
+                        <img
+                            src="images/cgf/logo.png"
+                            alt="CGF Gestion"
+                            width="120"
+                            height="64"
+                        />
+                    </a>
+                    <button
+                        type="button"
+                        class="cgf-mobile-nav__close"
+                        (click)="closeMenu()"
+                        aria-label="Fermer le menu"
+                    >
+                        <mat-icon
+                            [svgIcon]="'heroicons_outline:x-mark'"
+                        ></mat-icon>
+                    </button>
+                </div>
+
+                <nav class="cgf-mobile-nav__links" aria-label="Menu mobile">
+                    @for (item of mainNav; track item.id; let i = $index) {
+                        <a
+                            class="cgf-mobile-nav__link"
+                            [class.is-active]="isCurrent(item)"
+                            [style.--i]="i"
+                            [routerLink]="item.path"
+                            (click)="closeMenu()"
+                        >
+                            <span class="cgf-mobile-nav__num">{{
+                                '0' + (i + 1)
+                            }}</span>
+                            <span>{{ item.label }}</span>
+                        </a>
+                    }
+                </nav>
+
+                <div class="cgf-mobile-nav__side">
+                    <p class="cgf-mobile-nav__label">Votre espace</p>
+                    <div class="cgf-mobile-nav__side-row">
+                        @for (item of audienceItems; track item.id) {
+                            <a
+                                [class.is-active]="isCurrent(item)"
+                                [routerLink]="item.path"
+                                (click)="closeMenu()"
+                                >{{ item.label }}</a
+                            >
+                        }
+                    </div>
+                </div>
+
+                <div class="cgf-mobile-nav__foot">
+                    <a
+                        class="cgf-mobile-nav__cta"
+                        routerLink="/contact"
+                        (click)="closeMenu()"
+                    >
+                        Nous contacter
+                    </a>
+                    <a class="cgf-mobile-nav__phone" [href]="phoneHref">{{
+                        phone
+                    }}</a>
+                </div>
+            </div>
+        </div>
+    }
+
+    <main class="cgf-main">
+        <router-outlet></router-outlet>
+    </main>
+
+    <footer class="cgf-footer" id="contact">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="cgf-footer__grid">
+                <div>
+                    <h4>Produits & services</h4>
+                    <a routerLink="/particuliers">Particuliers & diaspora</a>
+                    <a routerLink="/institutionnels">Institutionnels</a>
+                    <a routerLink="/fonds">Nos FCP</a>
+                    <a routerLink="/pourquoi-cgf">Pourquoi CGF Gestion</a>
+                </div>
+                <div>
+                    <h4>À propos</h4>
+                    <a routerLink="/a-propos">Présentation</a>
+                    <a routerLink="/equipe">Equipe</a>
+                    <a routerLink="/partenaires">Partenaires</a>
+                    <a routerLink="/actualites">Actualités</a>
+                </div>
+                <div>
+                    <h4>Liens utiles</h4>
+                    <a routerLink="/contact">Nous contacter</a>
+                    <a href="mailto:{{ email }}">Nous écrire</a>
+                    <a routerLink="/fonds">Gamme de fonds</a>
+                    <a
+                        href="https://www.amf-umoa.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >AMF-UMOA</a
+                    >
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <a [href]="phoneHref">{{ phone }}</a>
+                    <a href="mailto:{{ email }}">{{ email }}</a>
+                    <p class="mt-2 text-xs leading-relaxed text-[#888]">
+                        {{ address }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="cgf-footer__legal">
+                <p class="mb-3 max-w-3xl">
+                    CGF GESTION — Compagnie Générale de Finance et de Gestion
+                    S.A., société de gestion de portefeuille agréée par
+                    l’AMF-UMOA sous le n° SG-003/2001. Ce site fournit des
+                    informations sur CGF GESTION et ses produits autorisés à la
+                    commercialisation dans la zone UEMOA. Aucune information ne
+                    constitue une offre d’achat ou de vente, ni un conseil en
+                    investissement.
+                </p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2">
+                    <a routerLink="/a-propos">Mentions légales</a>
+                    <a href="mailto:{{ email }}">Nous écrire</a>
+                </div>
+                <p class="mt-4">
+                    © CGF Gestion {{ currentYear }}. Tous droits réservés.
+                </p>
+            </div>
+        </div>
+    </footer>
+</div>

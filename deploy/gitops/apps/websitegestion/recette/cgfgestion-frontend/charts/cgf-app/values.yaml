@@ -1,0 +1,110 @@
+# Valeurs par défaut — surchargées par chaque surface (frontend / backend / …)
+
+nameOverride: ""
+fullnameOverride: ""
+
+component: app
+# frontend | backend | worker | …
+surface: frontend
+
+replicaCount: 1
+
+image:
+  repository: docker.io/devcgfbourse/cgfgestion-frontend
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Vide si images Docker Hub publiques ; sinon secret dockerhub (voir README gitops)
+imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: false
+  className: traefik
+  annotations: {}
+  hosts: []
+  tls: []
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+env: []
+envFrom: []
+
+# Volume persistant (SQLite, fichiers…). Désactivé par défaut.
+# Si enabled + accessMode RWO : strategy Recreate (pas de RollingUpdate).
+persistence:
+  enabled: false
+  size: 5Gi
+  accessMode: ReadWriteOnce
+  storageClass: local-path
+  mountPath: /data
+  existingClaim: ""
+
+# Commande process (gunicorn / celery / nginx)
+command: []
+args: []
+
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 15
+
+readinessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+# Désactivé par défaut ; à activer quand les labels réseau sont stabilisés
+networkPolicy:
+  enabled: false
+  allowFrom:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+  editeurCidr: "10.0.0.0/8"
+  editeurPort: 8070
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

@@ -1,0 +1,56 @@
+<article class="cgf-page cgf-resources">
+    <header class="cgf-page-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true"><img src="images/cgf/news-forum.jpeg" alt="" /></div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb">Ressources</p>
+            <h1 class="cgf-page-hero__title cgf-display">Tout comprendre pour mieux investir</h1>
+            <p class="cgf-page-hero__lead">Actualités, documents utiles et réponses aux questions fréquentes sur l’épargne et nos fonds.</p>
+        </div>
+    </header>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Documents, réponses et actualités</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <div class="cgf-resource-grid">
+                @for (resource of resources; track resource.title) {
+                    <article class="cgf-resource-card">
+                        <span class="cgf-resource-card__index">0{{ $index + 1 }}</span>
+                        <h3>{{ resource.title }}</h3>
+                        <p>{{ resource.text }}</p>
+                        <a routerLink="/contact">{{ resource.action }} <mat-icon class="icon-size-4" [svgIcon]="'heroicons_mini:arrow-long-right'"></mat-icon></a>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Questions fréquentes</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <div class="cgf-faq-list">
+                @for (faq of faqs; track faq.question) {
+                    <details class="cgf-faq-item">
+                        <summary>{{ faq.question }} <span>+</span></summary>
+                        <p>{{ faq.answer }}</p>
+                    </details>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-home-news__head">
+                <div><p class="cgf-presentation-kicker">Ressources</p><h2 class="cgf-page-title cgf-display">Nos actualités</h2><span class="cgf-accent" aria-hidden="true"></span></div>
+                <a class="cgf-home-inline" routerLink="/actualites">Toutes les actualités <mat-icon class="icon-size-4" [svgIcon]="'heroicons_mini:arrow-long-right'"></mat-icon></a>
+            </div>
+            <div class="cgf-home-news__grid">
+                @for (item of news; track item.slug) {
+                    <a class="cgf-home-news__item" [routerLink]="['/actualites', item.slug]"><div class="cgf-home-news__media"><img [src]="item.image" [alt]="item.title" /></div><p class="cgf-home-news__date">{{ item.date }}</p><h3>{{ item.title }}</h3><span class="cgf-home-news__more">Lire plus</span></a>
+                }
+            </div>
+        </div>
+    </section>
+</article>

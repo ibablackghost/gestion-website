@@ -1,0 +1,100 @@
+# Proxy HTTPS NodePort 30482 → Service cgfgestion-frontend:80 (préprod)
+# Cert : secret TLS cgfgestion-frontend-tls (OpenSSL)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cgfgestion-frontend-tls-nginx
+  namespace: cgfgestion-preprod
+data:
+  default.conf: |
+    server {
+      listen 8443 ssl;
+      server_name preprod.cgfgestion.com;
+      ssl_certificate     /certs/tls.crt;
+      ssl_certificate_key /certs/tls.key;
+      client_max_body_size 20m;
+      location / {
+        proxy_pass http://cgfgestion-frontend.cgfgestion-preprod.svc.cluster.local:80;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cgfgestion-frontend-tls-proxy
+  namespace: cgfgestion-preprod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cgfgestion-frontend-tls-proxy
+  template:
+    metadata:
+      labels:
+        app: cgfgestion-frontend-tls-proxy
+    spec:
+      containers:
+        - name: nginx
+          image: docker.io/library/nginx:1.30.6-alpine-slim
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8443
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+            - name: certs
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: conf
+          configMap:
+            name: cgfgestion-frontend-tls-nginx
+        - name: certs
+          secret:
+            secretName: cgfgestion-frontend-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cgfgestion-frontend-tls-proxy
+  namespace: cgfgestion-preprod
+spec:
+  type: NodePort
+  selector:
+    app: cgfgestion-frontend-tls-proxy
+  ports:
+    - name: https
+      port: 8443
+      targetPort: 8443
+      nodePort: 30482
+---
+# Traefik : cert OpenSSL preprod.cgfgestion.com
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cgfgestion-frontend-https
+  namespace: cgfgestion-preprod
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - preprod.cgfgestion.com
+      secretName: cgfgestion-frontend-tls
+  rules:
+    - host: preprod.cgfgestion.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cgfgestion-frontend
+                port:
+                  number: 80

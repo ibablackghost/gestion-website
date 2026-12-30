@@ -1,0 +1,62 @@
+<article class="cgf-page cgf-associations">
+    <header class="cgf-page-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true">
+            <img src="images/cgf/hero-three.jpg" alt="" />
+        </div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb">Associations & communautés</p>
+            <h1 class="cgf-page-hero__title cgf-display">Épargner ensemble pour réaliser un projet commun</h1>
+            <p class="cgf-page-hero__lead">
+                CGF Gestion accompagne les associations, tontines, amicales et communautés
+                qui souhaitent structurer leur épargne collective.
+            </p>
+            <a class="cgf-page-hero__cta" routerLink="/contact" [queryParams]="{ profil: 'association' }">
+                Être rappelé
+                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_mini:arrow-long-right'"></mat-icon>
+            </a>
+        </div>
+    </header>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-page-grid">
+                <div>
+                    <h2 class="cgf-page-title cgf-display">Une épargne organisée autour de votre communauté</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <div class="cgf-page-copy">
+                    <p>
+                        Vous souhaitez financer un projet, constituer une réserve commune
+                        ou faire grandir l’épargne de vos membres ? Nous vous aidons à définir
+                        un cadre simple, lisible et adapté à votre fonctionnement.
+                    </p>
+                    <p>
+                        Votre interlocuteur étudie votre besoin, vous présente les solutions
+                        disponibles et vous accompagne dans les prochaines étapes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Ce que nous vous apportons</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <ul class="cgf-page-bullets">
+                @for (benefit of benefits; track benefit) { <li>{{ benefit }}</li> }
+            </ul>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Parlons de votre projet collectif</h2>
+            <p class="cgf-page-lead">Laissez-nous vos coordonnées et un conseiller vous rappellera pour comprendre votre besoin.</p>
+            <div class="cgf-page-cta">
+                <a routerLink="/contact" [queryParams]="{ profil: 'association' }">Être rappelé</a>
+                <a routerLink="/fonds">Découvrir nos fonds</a>
+            </div>
+        </div>
+    </section>
+</article>

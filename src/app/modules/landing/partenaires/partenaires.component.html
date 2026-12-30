@@ -1,0 +1,73 @@
+<article class="cgf-page">
+    <header class="cgf-page-hero cgf-page-hero--compact">
+        <div class="cgf-page-hero__visual" aria-hidden="true">
+            <img src="images/cgf/news-forum.jpeg" alt="" />
+        </div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb">Partenaires</p>
+            <h1 class="cgf-page-hero__title cgf-display">Nos partenaires</h1>
+            <p class="cgf-page-hero__lead">
+                Entreprises, institutions et organisations qui nous font
+                confiance pour l’épargne salariale, la retraite et la gestion
+                de fonds.
+            </p>
+        </div>
+    </header>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Ils nous font confiance</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <p class="cgf-page-lead">
+                Un réseau de références construit depuis 2001 à travers
+                l’UEMOA.
+            </p>
+            <div class="cgf-page-partners cgf-partner-wall">
+                @for (logo of logos; track logo.src) {
+                    <figure>
+                        <img [src]="logo.src" [alt]="logo.name" />
+                    </figure>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Missions & engagements</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <div class="cgf-partner-grid">
+                @for (p of partners; track p.name; let i = $index) {
+                    <article
+                        class="cgf-partner-card"
+                        [class.cgf-partner-card--alt]="i % 2 === 1"
+                    >
+                        <div class="cgf-partner-card__top">
+                            <img [src]="p.src" [alt]="p.name" />
+                            @if (p.year) {
+                                <span class="cgf-partner-card__year">{{ p.year }}</span>
+                            }
+                        </div>
+                        <h3>{{ p.name }}</h3>
+                        <p>{{ p.mission }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Devenir partenaire</h2>
+            <p class="cgf-page-lead">
+                PEE, PER, fonds d’entreprise ou gestion sous mandat — parlons
+                de vos objectifs.
+            </p>
+            <div class="cgf-page-cta">
+                <a routerLink="/contact">Nous contacter</a>
+                <a routerLink="/institutionnels">Solutions institutionnelles</a>
+                <a routerLink="/fonds">Nos FCP</a>
+            </div>
+        </div>
+    </section>
+</article>

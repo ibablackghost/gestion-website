@@ -1,0 +1,7 @@
+**/.git
+**/.angular
+**/node_modules
+**/dist
+deploy/gitops
+deploy/argocd
+deploy/k3s

@@ -1,0 +1,9 @@
+apiVersion: v2
+name: cgfgestion-frontend
+description: Site web CGF Gestion (préprod)
+type: application
+version: 0.1.0
+dependencies:
+  - name: cgf-app
+    version: 0.1.0
+    repository: "file://charts/cgf-app"

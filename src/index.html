@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <title>CGF Gestion — Société de gestion de portefeuille</title>
+        <meta charset="utf-8" />
+        <meta
+            name="description"
+            content="CGF Gestion — première société de gestion collective agréée au Sénégal (AMF-UMOA n° SG-003/2001). FCP, épargne salariale et solutions pour particuliers et institutionnels."
+        />
+        <meta
+            name="keywords"
+            content="CGF Gestion, FCP, OPCVM, épargne, AMF-UMOA, Sénégal, UEMOA, gestion d’actifs"
+        />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+
+        <base href="/" />
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="favicon-16x16.png" />
+        <link rel="icon" type="image/png" href="favicon-32x32.png" />
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+            rel="stylesheet"
+        />
+
+        <!--
+          CSS critique INLINE : splash + contrainte logo pendant le chargement
+          (évite les logos géants et le menu mobile visible sans styles).
+        -->
+        <style>
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                background: #0f1f42;
+            }
+
+            body fuse-splash-screen {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                inset: 0;
+                background-color: #0f1f42;
+                color: #f9fafb;
+                z-index: 999999;
+                pointer-events: none;
+                opacity: 1;
+                visibility: visible;
+                transition: opacity 350ms ease;
+            }
+
+            body fuse-splash-screen img {
+                width: 140px;
+                max-width: min(140px, 42vw);
+                height: auto;
+                display: block;
+            }
+
+            body fuse-splash-screen .cgf-splash-progress {
+                margin-top: 28px;
+                width: min(200px, 55vw);
+                height: 3px;
+                background: rgba(255, 255, 255, 0.2);
+                overflow: hidden;
+            }
+
+            body fuse-splash-screen .cgf-splash-progress__bar {
+                display: block;
+                height: 100%;
+                width: 0;
+                background: #fff;
+                transform-origin: left center;
+                animation: cgf-splash-progress 2.4s cubic-bezier(0.22, 1, 0.36, 1)
+                    forwards;
+            }
+
+            @keyframes cgf-splash-progress {
+                0% {
+                    width: 0;
+                }
+                15% {
+                    width: 22%;
+                }
+                40% {
+                    width: 48%;
+                }
+                70% {
+                    width: 72%;
+                }
+                100% {
+                    width: 92%;
+                }
+            }
+
+            body:not(.fuse-splash-screen-hidden) {
+                overflow: hidden;
+            }
+
+            body.fuse-splash-screen-hidden {
+                background: #fff;
+            }
+
+            body.fuse-splash-screen-hidden
+                fuse-splash-screen
+                .cgf-splash-progress__bar {
+                width: 100%;
+                animation: none;
+                transition: width 0.22s ease;
+            }
+
+            body.fuse-splash-screen-hidden fuse-splash-screen {
+                visibility: hidden;
+                opacity: 0;
+            }
+
+            /* Anti-FOUC logo / panneau mobile tant que le CSS bundle n'est pas prêt */
+            .cgf-logo img {
+                height: 46px !important;
+                width: auto !important;
+                max-width: 150px !important;
+                display: block !important;
+            }
+
+            .cgf-mobile-panel:not(.is-open) {
+                display: none !important;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Splash screen -->
+        <fuse-splash-screen>
+            <img
+                src="images/cgf/logo.png"
+                alt="CGF Gestion"
+                width="140"
+                height="40"
+            />
+            <div
+                class="cgf-splash-progress"
+                role="progressbar"
+                aria-label="Chargement"
+                aria-valuemin="0"
+                aria-valuemax="100"
+            >
+                <span class="cgf-splash-progress__bar"></span>
+            </div>
+        </fuse-splash-screen>
+
+        <!-- App root -->
+        <app-root></app-root>
+    </body>
+</html>

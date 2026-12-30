@@ -1,0 +1,4 @@
+# Mis à jour uniquement par Jenkins (cgfgestion-frontend)
+cgf-app:
+  image:
+    tag: "0.1.0"

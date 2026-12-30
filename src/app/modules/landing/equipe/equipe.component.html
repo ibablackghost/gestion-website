@@ -1,0 +1,332 @@
+<article class="cgf-page cgf-equipe">
+    <header class="cgf-page-hero cgf-equipe-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true">
+            <img src="images/cgf/hero-one.png" alt="" />
+        </div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb cgf-reveal is-inview">Equipe</p>
+            <h1
+                class="cgf-page-hero__title cgf-display cgf-reveal is-inview"
+                style="--d: 70ms"
+            >
+                L’équipe
+            </h1>
+            <p
+                class="cgf-page-hero__lead cgf-reveal is-inview"
+                style="--d: 140ms"
+            >
+                Des experts aux profils complémentaires, au service de la
+                gestion d’actifs dans l’espace UEMOA.
+            </p>
+            <div
+                class="cgf-presentation-hero__actions cgf-reveal is-inview"
+                style="--d: 210ms"
+            >
+                <a class="cgf-presentation-hero__btn" href="#collaborateurs">
+                    Voir les collaborateurs
+                    <mat-icon
+                        class="icon-size-5"
+                        [svgIcon]="'heroicons_mini:arrow-long-right'"
+                    ></mat-icon>
+                </a>
+                <a class="cgf-presentation-hero__link" routerLink="/contact">
+                    Nous contacter
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="cgf-presentation-stats">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-presentation-stats__row cgf-equipe-stats__row">
+                @for (item of highlights; track item.label; let i = $index) {
+                    <div class="cgf-reveal" [style.--d]="i * 80 + 'ms'">
+                        <strong>{{ item.value }}</strong>
+                        <span>{{ item.label }}</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-presentation-intro">
+                <div class="cgf-reveal">
+                    <p class="cgf-presentation-kicker">Talent & expertise</p>
+                    <h2 class="cgf-page-title cgf-display">
+                        Une équipe au cœur de la gestion collective
+                    </h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <div class="cgf-page-copy cgf-reveal" style="--d: 100ms">
+                    <p>
+                        Direction, gestion, opérations et commercial :
+                        des profils complémentaires qui pilotent la création,
+                        la valorisation et le suivi de nos fonds dans toute
+                        la zone UEMOA.
+                    </p>
+                    <p>
+                        Proximité client, rigueur réglementaire et culture de
+                        performance — une structure réactive au service des
+                        particuliers et des institutionnels.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-reveal">
+                <p class="cgf-presentation-kicker">Organisation</p>
+                <h2 class="cgf-page-title cgf-display">
+                    Quatre pôles d’expertise
+                </h2>
+                <span class="cgf-accent" aria-hidden="true"></span>
+            </div>
+            <div class="cgf-presentation-pillars cgf-equipe-poles">
+                @for (pole of poles; track pole.id; let i = $index) {
+                    <button
+                        type="button"
+                        class="cgf-equipe-pole cgf-reveal"
+                        [style.--d]="i * 90 + 'ms'"
+                        [class.is-active]="activeFilter === pole.id"
+                        (click)="setFilter(pole.id)"
+                    >
+                        <span>{{ pole.step }}</span>
+                        <h3 class="cgf-display">{{ pole.title }}</h3>
+                        <p>{{ pole.text }}</p>
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    @if (showLeaderBanner) {
+        <section class="cgf-page-section cgf-equipe-leader-section">
+            <div class="mx-auto max-w-7xl px-6 lg:px-10">
+                <div style="margin-bottom: 1.75rem">
+                    <p class="cgf-presentation-kicker">Direction</p>
+                    <h2 class="cgf-page-title cgf-display">La Directrice Générale</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <article class="cgf-team-leader cgf-equipe-leader-enter">
+                    <div class="cgf-team-leader__photo">
+                        <img [src]="leader.image" [alt]="leader.name" />
+                    </div>
+                    <div class="cgf-team-leader__copy">
+                        <p class="cgf-team-leader__role">{{ leader.role }}</p>
+                        <h2 class="cgf-display">{{ leader.name }}</h2>
+                        <span class="cgf-accent" aria-hidden="true"></span>
+                        <p>{{ leader.bio }}</p>
+                        <button
+                            type="button"
+                            class="cgf-team-more"
+                            (click)="openBio(leader)"
+                        >
+                            Lire le parcours
+                            <mat-icon
+                                class="icon-size-4"
+                                [svgIcon]="'heroicons_mini:arrow-long-right'"
+                            ></mat-icon>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    }
+
+    <section
+        id="collaborateurs"
+        class="cgf-page-section cgf-page-section--muted cgf-equipe-grid-section"
+    >
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-team-toolbar cgf-reveal">
+                <div>
+                    <p class="cgf-presentation-kicker">Équipe</p>
+                    <h2 class="cgf-page-title cgf-display">Collaborateurs</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                    @if (activeFilter !== 'direction') {
+                        <p class="cgf-equipe-count">
+                            {{ members.length }} profil{{
+                                members.length > 1 ? 's' : ''
+                            }}
+                        </p>
+                    }
+                </div>
+                <div
+                    class="cgf-team-filters"
+                    role="tablist"
+                    aria-label="Filtrer l’équipe"
+                >
+                    @for (f of filters; track f.id) {
+                        <button
+                            type="button"
+                            role="tab"
+                            [class.is-active]="activeFilter === f.id"
+                            [attr.aria-selected]="activeFilter === f.id"
+                            (click)="setFilter(f.id)"
+                        >
+                            {{ f.label }}
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @if (activeFilter !== 'direction') {
+                <div class="cgf-team-grid" [attr.data-key]="filterKey">
+                    @for (member of members; track member.name; let i = $index) {
+                        <article
+                            class="cgf-team-card"
+                            [style.--d]="i * 55 + 'ms'"
+                        >
+                            <button
+                                type="button"
+                                class="cgf-team-card__hit"
+                                (click)="openBio(member)"
+                            >
+                                <div class="cgf-team-card__photo">
+                                    <img
+                                        [src]="member.image"
+                                        [alt]="member.name"
+                                    />
+                                </div>
+                                <div class="cgf-team-card__meta">
+                                    <span class="cgf-team-card__tag">{{
+                                        groupLabel(member.group)
+                                    }}</span>
+                                    <h3 class="cgf-display">{{ member.name }}</h3>
+                                    <p>{{ member.role }}</p>
+                                    <span class="cgf-team-card__cta">Voir le profil</span>
+                                </div>
+                            </button>
+                        </article>
+                    }
+                </div>
+            }
+
+            @if (!members.length && activeFilter !== 'direction') {
+                <p class="cgf-equipe-empty">
+                    Aucun collaborateur dans ce pôle.
+                </p>
+            }
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark cgf-presentation-cta">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10 cgf-reveal">
+            <h2 class="cgf-page-title cgf-display">Travailler avec nous</h2>
+            <p class="cgf-page-lead">
+                Une structure décisionnelle réactive, proche de ses clients et
+                ancrée dans le marché financier régional.
+            </p>
+            <div class="cgf-presentation-cta__row">
+                <a routerLink="/contact">Nous contacter</a>
+                <a routerLink="/a-propos">Présentation</a>
+                <a routerLink="/partenaires">Nos partenaires</a>
+                <a routerLink="/fonds">Nos FCP</a>
+            </div>
+        </div>
+    </section>
+</article>
+
+@if (selected; as person) {
+    <div
+        class="cgf-profile"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="person.name"
+    >
+        <button
+            type="button"
+            class="cgf-profile__backdrop"
+            (click)="closeBio()"
+            aria-label="Fermer"
+        ></button>
+
+        <div class="cgf-profile__stage" [attr.data-key]="profileKey">
+            <button
+                type="button"
+                class="cgf-profile__close"
+                (click)="closeBio()"
+                aria-label="Fermer"
+            >
+                <mat-icon [svgIcon]="'heroicons_outline:x-mark'"></mat-icon>
+            </button>
+
+            <button
+                type="button"
+                class="cgf-profile__arrow cgf-profile__arrow--prev"
+                (click)="prevProfile()"
+                [disabled]="!canPrev"
+                aria-label="Profil précédent"
+            >
+                <mat-icon [svgIcon]="'heroicons_outline:chevron-left'"></mat-icon>
+            </button>
+            <button
+                type="button"
+                class="cgf-profile__arrow cgf-profile__arrow--next"
+                (click)="nextProfile()"
+                [disabled]="!canNext"
+                aria-label="Profil suivant"
+            >
+                <mat-icon [svgIcon]="'heroicons_outline:chevron-right'"></mat-icon>
+            </button>
+
+            <div class="cgf-profile__media">
+                <img [src]="person.image" [alt]="person.name" />
+                <div class="cgf-profile__media-shade" aria-hidden="true"></div>
+                <p class="cgf-profile__counter">
+                    {{ selectedIndex + 1 }}
+                    <span>/</span>
+                    {{ browseList.length }}
+                </p>
+            </div>
+
+            <div class="cgf-profile__panel">
+                <p class="cgf-profile__eyebrow">Profil</p>
+                <span class="cgf-profile__pole">{{
+                    groupLabel(person.group)
+                }}</span>
+                <h2 class="cgf-display">{{ person.name }}</h2>
+                <p class="cgf-profile__role">{{ person.role }}</p>
+                <span class="cgf-accent" aria-hidden="true"></span>
+                <p class="cgf-presentation-kicker">Parcours</p>
+                <p class="cgf-profile__bio">{{ person.bio }}</p>
+
+                <div class="cgf-profile__actions">
+                    <a
+                        class="cgf-profile__cta"
+                        routerLink="/contact"
+                        (click)="closeBio()"
+                    >
+                        Contacter CGF Gestion
+                        <mat-icon
+                            class="icon-size-4"
+                            [svgIcon]="'heroicons_mini:arrow-long-right'"
+                        ></mat-icon>
+                    </a>
+                    <div class="cgf-profile__nav">
+                        <button
+                            type="button"
+                            class="cgf-profile__nav-btn"
+                            (click)="prevProfile()"
+                            [disabled]="!canPrev"
+                        >
+                            Précédent
+                        </button>
+                        <button
+                            type="button"
+                            class="cgf-profile__nav-btn"
+                            (click)="nextProfile()"
+                            [disabled]="!canNext"
+                        >
+                            Suivant
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,55 @@
+# Accès recette — Traefik sur 192.168.100.10 (80/443)
+#   Domaine: https://website.cgfgestion.com
+#   IP     : http://192.168.100.10:30280
+cgf-app:
+  surface: frontend
+  fullnameOverride: cgfgestion-frontend
+  replicaCount: 1
+  pdb:
+    enabled: false
+  image:
+    repository: docker.io/devcgfbourse/cgfgestion-frontend
+    tag: "0.1.0"
+    pullPolicy: IfNotPresent
+  imagePullSecrets:
+    - name: dockerhub-devcgfbourse
+  command: ["/bin/sh", "-c", "mkdir -p /tmp/nginx/client_temp /tmp/nginx/proxy_temp /tmp/nginx/fastcgi_temp /tmp/nginx/uwsgi_temp /tmp/nginx/scgi_temp && exec nginx -g 'daemon off;'"]
+  service:
+    type: NodePort
+    port: 80
+    targetPort: 8080
+    nodePort: 30280
+  podSecurityContext: {}
+  securityContext: {}
+  livenessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+  readinessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+  ingress:
+    enabled: true
+    className: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    hosts:
+      - host: "website.cgfgestion.com"
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - hosts:
+          - website.cgfgestion.com
+        secretName: cgfgestion-frontend-tls
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  networkPolicy:
+    enabled: false
+  envFrom: []

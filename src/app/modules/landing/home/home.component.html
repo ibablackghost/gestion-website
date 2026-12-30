@@ -1,0 +1,235 @@
+<article class="cgf-home">
+    <header class="cgf-hero" aria-label="À la une">
+        <div class="cgf-hero__visual" aria-hidden="true">
+            <img src="images/cgf/jumbo.jpg" alt="" />
+        </div>
+        <div class="cgf-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-hero__brand cgf-reveal is-inview">
+                Gestion d’actifs · {{ country() === 'ci' ? 'Abidjan' : 'Dakar' }}
+            </p>
+            <h1
+                class="cgf-hero__title cgf-display cgf-reveal is-inview"
+                style="--d: 70ms"
+            >
+                CGF Gestion {{ country() === 'ci' ? 'en Côte d’Ivoire' : 'au Sénégal' }}
+            </h1>
+            <p
+                class="cgf-hero__lead cgf-reveal is-inview"
+                style="--d: 140ms"
+            >
+                @if (country() === 'ci') {
+                    Des fonds communs de placement conçus pour les épargnants ivoiriens,
+                    et une équipe à Abidjan pour vous accompagner.
+                } @else {
+                    Depuis Dakar, nous vous aidons à constituer une épargne, à préparer
+                    votre retraite ou à financer un projet collectif.
+                }
+            </p>
+            <div
+                class="cgf-hero__actions cgf-reveal is-inview"
+                style="--d: 210ms"
+            >
+                <button type="button" class="cgf-hero__btn"
+                    (click)="profiles.focus({ preventScroll: true }); profiles.scrollIntoView()">
+                    Choisir mon profil
+                    <mat-icon class="icon-size-5" svgIcon="heroicons_mini:arrow-long-down"></mat-icon>
+                </button>
+                <a class="cgf-hero__link" routerLink="/contact">
+                    Parler à un conseiller à {{ country() === 'ci' ? 'Abidjan' : 'Dakar' }}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="cgf-page-section cgf-profiles" #profiles tabindex="-1" aria-labelledby="profile-title">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-reveal">
+                <h2 id="profile-title" class="cgf-page-title cgf-display">
+                    Choisissez votre profil
+                </h2>
+                <span class="cgf-accent" aria-hidden="true"></span>
+            </div>
+            <div class="cgf-home-audiences">
+                @for (item of audiences; track item.path; let i = $index) {
+                    <a
+                        class="cgf-home-audience cgf-reveal"
+                        [style.--d]="i * 90 + 'ms'"
+                        [routerLink]="item.path"
+                        [queryParams]="item.params ?? null"
+                    >
+                        <span class="cgf-home-audience__step">{{
+                            '0' + (i + 1)
+                        }}</span>
+                        <h3 class="cgf-display">{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                        <span class="cgf-home-audience__cta">
+                            {{ item.label }}
+                            <mat-icon
+                                class="icon-size-4"
+                                [svgIcon]="'heroicons_mini:arrow-long-right'"
+                            ></mat-icon>
+                        </span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-presentation-stats cgf-home-stats">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-presentation-kicker mb-4">Chiffres clés</h2>
+            <div class="cgf-presentation-stats__row">
+                @for (stat of stats; track stat.value; let i = $index) {
+                    <div class="cgf-reveal" [style.--d]="i * 80 + 'ms'">
+                        <strong>{{ stat.value }}</strong>
+                        <span>{{ stat.label }}</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-home-news__head">
+                <div>
+                    <h2 class="cgf-page-title cgf-display">Nos fonds</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <a class="cgf-home-inline" routerLink="/fonds">
+                    Voir tous les fonds
+                    <mat-icon class="icon-size-4" svgIcon="heroicons_mini:arrow-long-right"></mat-icon>
+                </a>
+            </div>
+            <ul class="cgf-home-funds">
+                @for (fund of featuredFunds; track fund.name) {
+                    <li class="cgf-reveal">
+                        <div class="cgf-home-funds__summary">
+                            <h3>{{ fund.name }}</h3>
+                            <p>{{ fund.description }}</p>
+                        </div>
+                        <span>{{ fund.category }}</span>
+                        <span>Valorisation {{ fund.frequency }}</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-home-news__head cgf-reveal">
+                <div>
+                    <p class="cgf-presentation-kicker">Actualités</p>
+                    <h2 class="cgf-page-title cgf-display">À la une</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <a class="cgf-home-inline" routerLink="/actualites">
+                    Toutes les actualités
+                    <mat-icon
+                        class="icon-size-4"
+                        [svgIcon]="'heroicons_mini:arrow-long-right'"
+                    ></mat-icon>
+                </a>
+            </div>
+            <div class="cgf-home-news__grid">
+                @for (item of news; track item.slug; let i = $index) {
+                    <a
+                        class="cgf-home-news__item cgf-reveal"
+                        [style.--d]="i * 70 + 'ms'"
+                        [routerLink]="['/actualites', item.slug]"
+                    >
+                        <div class="cgf-home-news__media">
+                            <img [src]="item.image" [alt]="item.title" />
+                        </div>
+                        <p class="cgf-home-news__date">{{ item.date }}</p>
+                        <h3>{{ item.title }}</h3>
+                        <span class="cgf-home-news__more">Lire plus</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section
+        id="partenaires"
+        class="cgf-page-section cgf-home-partners"
+        aria-label="Partenaires"
+    >
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-home-partners__head cgf-reveal">
+                <div>
+                    <p class="cgf-presentation-kicker">Références</p>
+                    <h2 class="cgf-page-title cgf-display">Nos partenaires</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                    <p class="cgf-home-partners__lead">
+                        Plus de 200 entreprises nous font confiance.
+                    </p>
+                </div>
+                <a class="cgf-home-inline" routerLink="/partenaires">
+                    Voir toutes nos références
+                    <mat-icon
+                        class="icon-size-4"
+                        [svgIcon]="'heroicons_mini:arrow-long-right'"
+                    ></mat-icon>
+                </a>
+            </div>
+        </div>
+        <div class="cgf-partners__mask" aria-hidden="true">
+            <div class="cgf-partners__track">
+                @for (copy of [0, 1]; track copy) {
+                    <div class="cgf-partners__set">
+                        @for (logo of partners; track logo.src + copy) {
+                            <figure class="cgf-partners__item">
+                                <img [src]="logo.src" [alt]="logo.name" />
+                            </figure>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark cgf-presentation-cta">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10 cgf-reveal">
+            <h2 class="cgf-page-title cgf-display">Parlons de vos objectifs</h2>
+            <p class="cgf-page-lead">
+                Une équipe réactive, ancrée à Dakar et Abidjan, au service de
+                votre épargne et de vos fonds d’entreprise.
+            </p>
+            <div class="cgf-presentation-cta__row">
+                <a routerLink="/contact">Nous contacter</a>
+                <a routerLink="/fonds">Nos FCP</a>
+                <a routerLink="/equipe">L’équipe</a>
+                <a
+                    [href]="clientAccessUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Accès client</a
+                >
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-alert" aria-label="Alerte fraude">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-alert__title">Alerte fraude</h2>
+            <p class="cgf-alert__text">
+                Des fraudeurs peuvent se faire passer pour CGF Gestion. Nous ne
+                vous demanderons jamais par e-mail ou téléphone de nouvelles
+                coordonnées bancaires. Utilisez uniquement les canaux officiels.
+            </p>
+            <div class="cgf-alert__links">
+                <a href="mailto:cgfgestion&#64;cgfgestion.com"
+                    >Contacter CGF Gestion</a
+                >
+                <a
+                    [href]="clientAccessUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Accès client sécurisé</a
+                >
+            </div>
+        </div>
+    </section>
+</article>

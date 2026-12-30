@@ -1,0 +1,112 @@
+<article class="cgf-page">
+    <header class="cgf-page-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true">
+            <img src="images/cgf/news-forum.jpeg" alt="" />
+        </div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb">Entreprises & institutionnels</p>
+            <h1 class="cgf-page-hero__title cgf-display">
+                Solutions pour les entreprises et les institutionnels
+            </h1>
+            <p class="cgf-page-hero__lead">
+                PEE, PER, fonds d’entreprise, IFC et FCPR : CGF Gestion
+                accompagne les employeurs et investisseurs de la zone UEMOA.
+            </p>
+            <a
+                class="cgf-page-hero__cta"
+                href="mailto:cgfgestion&#64;cgfgestion.com"
+            >
+                Contacter un gérant
+                <mat-icon
+                    class="icon-size-5"
+                    [svgIcon]="'heroicons_mini:arrow-long-right'"
+                ></mat-icon>
+            </a>
+        </div>
+    </header>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-page-grid">
+                <div>
+                    <h2 class="cgf-page-title cgf-display">Notre approche</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <div class="cgf-page-copy">
+                    <p>
+                        Première société de gestion collective agréée au
+                        Sénégal, CGF Gestion conçoit et gère des dispositifs
+                        d’épargne salariale et de fonds dédiés pour les
+                        institutionnels.
+                    </p>
+                    <p>
+                        De l’agrément à la valorisation périodique des parts,
+                        nous assurons l’ensemble du cycle de vie du fonds, dans
+                        le respect de la réglementation AMF-UMOA.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Solutions pour les entreprises</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <div class="cgf-page-rows">
+                @for (item of enterpriseOffers; track item.title) {
+                    <article class="cgf-page-row">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Solutions institutionnelles</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <div class="cgf-page-rows">
+                @for (item of institutionalOffers; track item.title) {
+                    <article class="cgf-page-row">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-page-grid">
+                <div>
+                    <h2 class="cgf-page-title cgf-display">Pour qui</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <ul class="cgf-page-bullets">
+                    @for (item of clients; track item) {
+                        <li>{{ item }}</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Échangeons sur votre projet</h2>
+            <p class="cgf-page-lead">
+                Nos équipes vous accompagnent de la conception à la gestion
+                quotidienne de vos dispositifs.
+            </p>
+            <div class="cgf-page-cta">
+                <a href="mailto:cgfgestion&#64;cgfgestion.com">Nous écrire</a>
+                <a routerLink="/fonds">Voir les fonds institutionnels</a>
+                <a routerLink="/a-propos">Présentation CGF Gestion</a>
+            </div>
+        </div>
+    </section>
+</article>

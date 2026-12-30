@@ -1,0 +1,100 @@
+/* Fallback splash (aligné index.html) — utile si le CSS bundlé charge après */
+
+body fuse-splash-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #0f1f42;
+    color: #f9fafb;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 350ms ease;
+}
+
+body fuse-splash-screen img {
+    width: 140px;
+    max-width: min(140px, 42vw);
+    height: auto;
+    display: block;
+}
+
+body fuse-splash-screen .cgf-splash-progress {
+    margin-top: 28px;
+    width: min(200px, 55vw);
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+body fuse-splash-screen .cgf-splash-progress__bar {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #fff;
+    transform-origin: left center;
+    -webkit-animation: cgf-splash-progress 2.4s cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+    animation: cgf-splash-progress 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@-webkit-keyframes cgf-splash-progress {
+    0% {
+        width: 0;
+    }
+    15% {
+        width: 22%;
+    }
+    40% {
+        width: 48%;
+    }
+    70% {
+        width: 72%;
+    }
+    100% {
+        width: 92%;
+    }
+}
+
+@keyframes cgf-splash-progress {
+    0% {
+        width: 0;
+    }
+    15% {
+        width: 22%;
+    }
+    40% {
+        width: 48%;
+    }
+    70% {
+        width: 72%;
+    }
+    100% {
+        width: 92%;
+    }
+}
+
+body:not(.fuse-splash-screen-hidden) {
+    overflow: hidden;
+}
+
+body.fuse-splash-screen-hidden
+    fuse-splash-screen
+    .cgf-splash-progress__bar {
+    width: 100%;
+    -webkit-animation: none;
+    animation: none;
+    transition: width 0.22s ease;
+}
+
+body.fuse-splash-screen-hidden fuse-splash-screen {
+    visibility: hidden;
+    opacity: 0;
+}

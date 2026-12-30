@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: websitegestion
+  namespace: argocd
+spec:
+  description: Site web CGF Gestion
+  sourceRepos:
+    - https://github.com/CGFBOURSE/WEBSITE-CGFGESTION-GITOPS.git
+    - git@github.com:CGFBOURSE/WEBSITE-CGFGESTION-GITOPS.git
+  destinations:
+    - namespace: cgfgestion-recette
+      server: https://kubernetes.default.svc
+    - namespace: cgfgestion-preprod
+      server: https://kubernetes.default.svc
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

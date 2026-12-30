@@ -1,0 +1,168 @@
+<article class="cgf-page">
+    <header class="cgf-page-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true">
+            <img src="images/cgf/news-baraka.png" alt="" />
+        </div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb">Nos FCP</p>
+            <h1 class="cgf-page-hero__title cgf-display">
+                Une vingtaine de fonds sous gestion
+            </h1>
+            <p class="cgf-page-hero__lead">
+                Fonds diversifiés, obligataires, actions et conformes à la
+                finance islamique — agréés et valorisés régulièrement.
+            </p>
+            <a
+                class="cgf-page-hero__cta"
+                [href]="clientAccessUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Accès client
+                <mat-icon
+                    class="icon-size-5"
+                    [svgIcon]="'heroicons_mini:arrow-long-right'"
+                ></mat-icon>
+            </a>
+        </div>
+    </header>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-page-stats">
+                @for (stat of stats; track stat.value) {
+                    <div class="cgf-page-stat">
+                        <strong>{{ stat.value }}</strong>
+                        <span>{{ stat.label }}</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted cgf-funds-directory">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Rechercher un fonds</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <div class="cgf-funds-filters">
+                <label>Nom du fonds
+                    <input type="search" [(ngModel)]="searchTerm" placeholder="Ex. Capital Retraite" />
+                </label>
+                <label>Catégorie
+                    <select [(ngModel)]="selectedCategory">
+                        @for (category of categories; track category) { <option [value]="category">{{ category }}</option> }
+                    </select>
+                </label>
+                <span class="cgf-funds-count">{{ filteredFunds.length }} fonds</span>
+            </div>
+            <div class="cgf-page-table-wrap">
+                <table class="cgf-page-table">
+                    <thead><tr><th>Fonds</th><th>Catégorie</th><th>Valeur liquidative</th><th>Date</th><th></th></tr></thead>
+                    <tbody>
+                        @for (fund of filteredFunds; track fund.name) {
+                            <tr>
+                                <td><button class="cgf-fund-link" type="button" (click)="showFund(fund)">{{ fund.name }}</button></td>
+                                <td>{{ fund.category }}</td>
+                                <td>{{ fund.liquidative }}</td>
+                                <td>{{ fund.liquidativeDate }}</td>
+                                <td><button class="cgf-fund-detail" type="button" (click)="showFund(fund)">Voir la fiche</button></td>
+                            </tr>
+                        } @empty { <tr><td colspan="5">Aucun fonds ne correspond à votre recherche.</td></tr> }
+                    </tbody>
+                </table>
+            </div>
+            @if (selectedFund) {
+                <article class="cgf-fund-card">
+                    <div><p class="cgf-presentation-kicker">Fiche du fonds</p><h3>{{ selectedFund.name }}</h3><p>Catégorie {{ selectedFund.category }} · Valorisation {{ selectedFund.frequency }}</p></div>
+                    <div><strong>{{ selectedFund.liquidative }}</strong><span>Valeur liquidative au {{ selectedFund.liquidativeDate }}</span></div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Fonds particuliers</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <p class="cgf-page-lead">
+                Une sélection de FCP accessibles aux épargnants individuels.
+            </p>
+            <div class="cgf-page-table-wrap">
+                <table class="cgf-page-table">
+                    <thead>
+                        <tr>
+                            <th>Fonds</th>
+                            <th>Catégorie</th>
+                            <th>Fréquence</th>
+                            <th>Agrément</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (fund of particulierFunds; track fund.name) {
+                            <tr>
+                                <td>{{ fund.name }}</td>
+                                <td>{{ fund.category }}</td>
+                                <td>{{ fund.frequency }}</td>
+                                <td>{{ fund.approval }}</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Fonds institutionnels</h2>
+            <span class="cgf-accent" aria-hidden="true"></span>
+            <p class="cgf-page-lead">
+                Fonds d’entreprise et véhicules dédiés aux investisseurs
+                institutionnels.
+            </p>
+            <div class="cgf-page-table-wrap">
+                <table class="cgf-page-table">
+                    <thead>
+                        <tr>
+                            <th>Fonds</th>
+                            <th>Catégorie</th>
+                            <th>Fréquence</th>
+                            <th>Agrément</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (fund of institutionnelFunds; track fund.name) {
+                            <tr>
+                                <td>{{ fund.name }}</td>
+                                <td>{{ fund.category }}</td>
+                                <td>{{ fund.frequency }}</td>
+                                <td>{{ fund.approval }}</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Souscrire ou suivre un fonds</h2>
+            <p class="cgf-page-lead">
+                Consultez les performances via l’espace client ou contactez un
+                gérant pour un conseil personnalisé.
+            </p>
+            <div class="cgf-page-cta">
+                <a href="mailto:cgfgestion&#64;cgfgestion.com?subject=Demande%20de%20fiche%20de%20souscription">Télécharger la fiche de souscription</a>
+                <a
+                    [href]="clientAccessUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >CGF Access</a
+                >
+                <a href="mailto:cgfgestion&#64;cgfgestion.com">Nous écrire</a>
+                <a routerLink="/particuliers">Espace particulier</a>
+            </div>
+        </div>
+    </section>
+</article>

@@ -1,0 +1,40 @@
+<div class="cgf-fcp-ticker" aria-label="Performances des fonds OPCVM">
+  <div class="cgf-fcp-ticker__head">
+    <h3 class="cgf-fcp-ticker__title">
+      Les performances de nos fonds depuis leurs lancements
+    </h3>
+  </div>
+
+  @if (loading() && funds.length === 0) {
+    <div class="cgf-fcp-ticker__loading">Chargement des OPCVM…</div>
+  } @else if (funds.length > 0) {
+    <div class="cgf-fcp-ticker__mask">
+      <div class="cgf-fcp-ticker__track">
+        @for (pass of [1, 2]; track pass) {
+          <div class="cgf-fcp-ticker__set">
+            @for (fund of funds; track trackFund($index, fund)) {
+              <article class="cgf-fcp-card">
+                @if (fund.performance != null) {
+                  <span class="cgf-fcp-card__perf"
+                    >{{ fund.performance.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}%</span
+                  >
+                }
+                <span class="cgf-fcp-card__name">{{ fund.name }}</span>
+                @if (fund.prix > 0) {
+                  <span class="cgf-fcp-card__prix">{{
+                    fund.prix.toLocaleString('fr-FR', {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 4
+                    })
+                  }}</span>
+                }
+              </article>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="cgf-fcp-ticker__loading">Aucune donnée OPCVM disponible.</div>
+  }
+</div>

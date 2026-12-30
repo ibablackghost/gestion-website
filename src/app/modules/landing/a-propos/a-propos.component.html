@@ -1,0 +1,253 @@
+<article class="cgf-page cgf-presentation">
+    <header class="cgf-page-hero cgf-presentation-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true">
+            <img src="images/cgf/jumbo.jpg" alt="" />
+        </div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb cgf-reveal is-inview">Présentation</p>
+            <h1
+                class="cgf-page-hero__title cgf-display cgf-reveal is-inview"
+                style="--d: 70ms"
+            >
+                CGF Gestion
+            </h1>
+            <p
+                class="cgf-page-hero__lead cgf-reveal is-inview"
+                style="--d: 140ms"
+            >
+                Première société de gestion collective agréée au Sénégal —
+                agrément AMF-UMOA n° SG-003/2001 depuis le 5 décembre 2001.
+            </p>
+            <div
+                class="cgf-presentation-hero__actions cgf-reveal is-inview"
+                style="--d: 210ms"
+            >
+                <a class="cgf-presentation-hero__btn" routerLink="/fonds">
+                    Découvrir nos fonds
+                    <mat-icon
+                        class="icon-size-5"
+                        [svgIcon]="'heroicons_mini:arrow-long-right'"
+                    ></mat-icon>
+                </a>
+                <a class="cgf-presentation-hero__link" routerLink="/equipe">
+                    Rencontrer l’équipe
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="cgf-presentation-stats">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-presentation-stats__row">
+                @for (stat of stats; track stat.value; let i = $index) {
+                    <div class="cgf-reveal" [style.--d]="i * 80 + 'ms'">
+                        <strong>{{ stat.value }}</strong>
+                        <span>{{ stat.label }}</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-page-grid">
+                <div>
+                    <p class="cgf-presentation-kicker">Cadre réglementaire</p>
+                    <h2 class="cgf-page-title cgf-display">Un agrément qui encadre notre activité</h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <div class="cgf-page-copy">
+                    <p>
+                        CGF Gestion est une société de gestion collective agréée au Sénégal
+                        sous le numéro AMF-UMOA SG-003/2001. Les démarches d’agrément sont
+                        réalisées auprès de l’autorité compétente, dans le respect de la
+                        réglementation applicable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-presentation-intro">
+                <div class="cgf-reveal">
+                    <p class="cgf-presentation-kicker">Qui sommes-nous</p>
+                    <h2 class="cgf-page-title cgf-display">
+                        Une identité historique liée au marché financier
+                        régional
+                    </h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <div class="cgf-page-copy cgf-reveal" style="--d: 100ms">
+                    <p>
+                        CGF GESTION, créée en 2001, est la première société de
+                        gestion collective agréée au Sénégal. Elle comptabilise
+                        une vingtaine de fonds sous gestion, parmi lesquels le
+                        FCP-CR Sonatel, le FCP Postefinances Horizon, le FCP
+                        Liquidité Optimum, ou encore les FCP Al Baraka et Salam
+                        CI conformes aux règles de la finance islamique.
+                    </p>
+                    <p>
+                        Société anonyme de droit sénégalais, elle a été la
+                        première société de gestion collective de l’espace UEMOA
+                        certifiée ISO 9001.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-reveal">
+                <p class="cgf-presentation-kicker">Notre métier</p>
+                <h2 class="cgf-page-title cgf-display">
+                    Trois piliers pour accompagner votre épargne
+                </h2>
+                <span class="cgf-accent" aria-hidden="true"></span>
+            </div>
+            <div class="cgf-presentation-pillars">
+                @for (item of pillars; track item.title; let i = $index) {
+                    <article class="cgf-reveal" [style.--d]="i * 90 + 'ms'">
+                        <span>{{ '0' + (i + 1) }}</span>
+                        <h3 class="cgf-display">{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-presentation-split">
+                <div class="cgf-reveal">
+                    <p class="cgf-presentation-kicker">Notre offre</p>
+                    <h2 class="cgf-page-title cgf-display">
+                        Des solutions de bout en bout
+                    </h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                    <p class="cgf-page-lead">
+                        De la conception du fonds à la valorisation des parts,
+                        nous couvrons l’ensemble du cycle de gestion collective.
+                    </p>
+                </div>
+                <ol class="cgf-presentation-offer cgf-reveal" style="--d: 80ms">
+                    @for (item of offers; track item; let i = $index) {
+                        <li>
+                            <span>{{ i + 1 }}</span>
+                            <p>{{ item }}</p>
+                        </li>
+                    }
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-presentation-process-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-reveal">
+                <p class="cgf-presentation-kicker">Philosophie</p>
+                <h2 class="cgf-page-title cgf-display">
+                    Notre processus d’investissement
+                </h2>
+                <span class="cgf-accent cgf-accent--light" aria-hidden="true"></span>
+            </div>
+            <div class="cgf-presentation-process">
+                @for (item of process; track item.step; let i = $index) {
+                    <article class="cgf-reveal" [style.--d]="i * 80 + 'ms'">
+                        <span>{{ item.step }}</span>
+                        <h3 class="cgf-display">{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-reveal">
+                <p class="cgf-presentation-kicker">Parcours</p>
+                <h2 class="cgf-page-title cgf-display">Historique</h2>
+                <span class="cgf-accent" aria-hidden="true"></span>
+                <p class="cgf-page-lead">
+                    Plus de vingt ans au service du développement du marché
+                    financier de la zone UEMOA.
+                </p>
+            </div>
+            <div class="cgf-presentation-timeline">
+                @for (item of timeline; track item.year + item.text; let i = $index) {
+                    <article class="cgf-reveal" [style.--d]="(i % 4) * 60 + 'ms'">
+                        <time>{{ item.year }}</time>
+                        <p>{{ item.text }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-reveal">
+                <p class="cgf-presentation-kicker">Gouvernance</p>
+                <h2 class="cgf-page-title cgf-display">
+                    Des organes de décision rigoureux
+                </h2>
+                <span class="cgf-accent" aria-hidden="true"></span>
+                <p class="cgf-page-lead">
+                    Notre activité est encadrée par des organes prévus par les
+                    textes réglementaires.
+                </p>
+            </div>
+            <div class="cgf-presentation-gov">
+                @for (item of governance; track item.title; let i = $index) {
+                    <article class="cgf-reveal" [style.--d]="i * 90 + 'ms'">
+                        <h3 class="cgf-display">{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-presentation-split">
+                <div class="cgf-reveal">
+                    <p class="cgf-presentation-kicker">Atouts</p>
+                    <h2 class="cgf-page-title cgf-display">
+                        Pourquoi CGF Gestion
+                    </h2>
+                    <span class="cgf-accent" aria-hidden="true"></span>
+                </div>
+                <ul class="cgf-presentation-strengths cgf-reveal" style="--d: 80ms">
+                    @for (item of strengths; track item; let i = $index) {
+                        <li>
+                            <span>{{ '0' + (i + 1) }}</span>
+                            <p>{{ item }}</p>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark cgf-presentation-cta">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10 cgf-reveal">
+            <h2 class="cgf-page-title cgf-display">Poursuivre l’échange</h2>
+            <p class="cgf-page-lead">
+                Particuliers, entreprises ou institutionnels — découvrez nos
+                solutions ou contactez nos équipes.
+            </p>
+            <div class="cgf-presentation-cta__row">
+                <a routerLink="/particuliers">Solutions particuliers</a>
+                <a routerLink="/institutionnels">Solutions institutionnelles</a>
+                <a routerLink="/contact">Nous contacter</a>
+                <a routerLink="/equipe">L’équipe</a>
+            </div>
+        </div>
+    </section>
+</article>

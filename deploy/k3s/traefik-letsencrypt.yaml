@@ -1,0 +1,24 @@
+# Traefik hors 80/443 (occupés sur WEBDEV).
+# Appliquer :
+#   sudo tee /var/lib/rancher/k3s/server/manifests/traefik-config.yaml < ce fichier
+#
+# URLs :
+#   http://cgfgestion-recette.cgfbourse.com:8088
+#   https://cgfgestion-recette.cgfbourse.com:8443  (quand cert prêt)
+#
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    ports:
+      web:
+        exposedPort: 8088
+      websecure:
+        exposedPort: 8443
+        tls:
+          enabled: true
+    persistence:
+      enabled: false

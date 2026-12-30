@@ -1,0 +1,127 @@
+<article class="cgf-page cgf-bbc">
+    <header class="cgf-bbc-masthead">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-bbc-masthead__kicker">CGF Gestion</p>
+            <h1 class="cgf-bbc-masthead__title cgf-display">Actualités</h1>
+            <p class="cgf-bbc-masthead__lead">
+                Marché, événements et vie de la société — l’essentiel, sans
+                bruit.
+            </p>
+            <nav
+                class="cgf-bbc-nav"
+                role="tablist"
+                aria-label="Rubriques actualités"
+            >
+                @for (f of filters; track f.id) {
+                    <button
+                        type="button"
+                        role="tab"
+                        [class.is-active]="activeFilter === f.id"
+                        [attr.aria-selected]="activeFilter === f.id"
+                        (click)="setFilter(f.id)"
+                    >
+                        {{ f.label }}
+                    </button>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <section class="cgf-bbc-section">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            @if (featured; as lead) {
+                <div class="cgf-bbc-top" [attr.data-filter]="activeFilter">
+                    <a
+                        class="cgf-bbc-lead"
+                        [routerLink]="['/actualites', lead.slug]"
+                    >
+                        <div class="cgf-bbc-lead__media">
+                            <img [src]="lead.image" [alt]="lead.title" />
+                        </div>
+                        <div class="cgf-bbc-lead__copy">
+                            <span class="cgf-bbc-label">{{
+                                categoryLabel(lead.category)
+                            }}</span>
+                            <h2 class="cgf-display">{{ lead.title }}</h2>
+                            <p>{{ lead.excerpt }}</p>
+                            <time>{{ lead.date }}</time>
+                        </div>
+                    </a>
+
+                    @if (rail.length) {
+                        <div class="cgf-bbc-rail" aria-label="Autres titres">
+                            @for (item of rail; track item.slug) {
+                                <a
+                                    class="cgf-bbc-rail__item"
+                                    [routerLink]="['/actualites', item.slug]"
+                                >
+                                    <div class="cgf-bbc-rail__media">
+                                        <img
+                                            [src]="item.image"
+                                            [alt]="item.title"
+                                        />
+                                    </div>
+                                    <div class="cgf-bbc-rail__copy">
+                                        <span class="cgf-bbc-label">{{
+                                            categoryLabel(item.category)
+                                        }}</span>
+                                        <h3>{{ item.title }}</h3>
+                                        <time>{{ item.date }}</time>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            } @else {
+                <p class="cgf-bbc-empty">
+                    Aucune actualité dans cette rubrique.
+                </p>
+            }
+
+            @if (more.length) {
+                <div class="cgf-bbc-more">
+                    <div class="cgf-bbc-more__head">
+                        <h2 class="cgf-display">Plus d’actualités</h2>
+                    </div>
+                    <ul class="cgf-bbc-list">
+                        @for (item of more; track item.slug) {
+                            <li>
+                                <a [routerLink]="['/actualites', item.slug]">
+                                    <div class="cgf-bbc-list__media">
+                                        <img
+                                            [src]="item.image"
+                                            [alt]="item.title"
+                                        />
+                                    </div>
+                                    <div class="cgf-bbc-list__copy">
+                                        <span class="cgf-bbc-label">{{
+                                            categoryLabel(item.category)
+                                        }}</span>
+                                        <h3>{{ item.title }}</h3>
+                                        <p>{{ item.excerpt }}</p>
+                                        <time>{{ item.date }}</time>
+                                    </div>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="cgf-page-section cgf-page-section--dark cgf-presentation-cta">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <h2 class="cgf-page-title cgf-display">Restons en contact</h2>
+            <p class="cgf-page-lead">
+                Une question sur nos fonds, un événement ou une publication ?
+            </p>
+            <div class="cgf-presentation-cta__row">
+                <a routerLink="/contact">Nous contacter</a>
+                <a routerLink="/fonds">Nos FCP</a>
+                <a routerLink="/a-propos">Présentation</a>
+            </div>
+        </div>
+    </section>
+</article>

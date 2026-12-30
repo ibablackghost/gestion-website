@@ -1,0 +1,48 @@
+# Accès preprod — ports dédiés (pas le :80 hôte)
+#   Domaine: https://preprod.cgfgestion.com (TLS) / http://…:30281
+#   IP     : http://192.168.100.10:30281
+cgf-app:
+  surface: frontend
+  fullnameOverride: cgfgestion-frontend
+  replicaCount: 1
+  pdb:
+    enabled: false
+  image:
+    repository: docker.io/devcgfbourse/cgfgestion-frontend
+    tag: "0.1.0"
+    pullPolicy: Always
+  imagePullSecrets:
+    - name: dockerhub-devcgfbourse
+  command: ["/bin/sh", "-c", "mkdir -p /tmp/nginx/client_temp /tmp/nginx/proxy_temp /tmp/nginx/fastcgi_temp /tmp/nginx/uwsgi_temp /tmp/nginx/scgi_temp && exec nginx -g 'daemon off;'"]
+  service:
+    type: NodePort
+    port: 80
+    targetPort: 8080
+    nodePort: 30281
+  podSecurityContext: {}
+  securityContext: {}
+  livenessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+  readinessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+  # Accès via NodePort 30281 + proxy TLS (pas d'Ingress Traefik)
+  ingress:
+    enabled: false
+    className: traefik
+    annotations: {}
+    hosts: []
+    tls: []
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  networkPolicy:
+    enabled: false
+  envFrom: []

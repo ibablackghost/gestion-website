@@ -1,0 +1,25 @@
+/* Animation du ruban (actions / obligations / OPCVM) */
+@keyframes tickerRibbon {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-ribbon {
+  width: max-content;
+  animation: tickerRibbon 110s linear infinite;
+  will-change: transform;
+}
+
+.market-ticker {
+  min-height: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-ribbon {
+    animation: none;
+  }
+}

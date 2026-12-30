@@ -1,0 +1,149 @@
+<div class="market-ticker relative overflow-hidden w-full bg-[#202E47] border-b-2 border-[#202E47]">
+  <div class="absolute top-0 left-0 right-0 flex items-center justify-center gap-0.5 sm:gap-1 pt-1 sm:pt-1.5 pb-0.5 z-20">
+    <button
+      type="button"
+      (click)="setActiveTab('actions')"
+      [class]="'px-2 sm:px-3 md:px-5 py-1.5 sm:py-2 rounded-t-lg sm:rounded-t-xl text-xs sm:text-sm font-bold transition-all duration-300 ' + (activeTab() === 'actions' ? 'bg-white text-slate-900 shadow-xl border-b-2 border-slate-900' : 'bg-transparent text-white/70 hover:text-white hover:bg-white/10 border-b-2 border-transparent')"
+    >
+      Actions
+    </button>
+    <button
+      type="button"
+      (click)="setActiveTab('obligations')"
+      [class]="'px-2 sm:px-3 md:px-5 py-1.5 sm:py-2 rounded-t-lg sm:rounded-t-xl text-xs sm:text-sm font-bold transition-all duration-300 ' + (activeTab() === 'obligations' ? 'bg-white text-slate-900 shadow-xl border-b-2 border-slate-900' : 'bg-transparent text-white/70 hover:text-white hover:bg-white/10 border-b-2 border-transparent')"
+    >
+      Obligations
+    </button>
+    <button
+      type="button"
+      (click)="setActiveTab('fcp')"
+      [class]="'px-2 sm:px-3 md:px-5 py-1.5 sm:py-2 rounded-t-lg sm:rounded-t-xl text-xs sm:text-sm font-bold transition-all duration-300 ' + (activeTab() === 'fcp' ? 'bg-white text-slate-900 shadow-xl border-b-2 border-slate-900' : 'bg-transparent text-white/70 hover:text-white hover:bg-white/10 border-b-2 border-transparent')"
+    >
+      OPCVM/FCP
+    </button>
+  </div>
+
+  <div class="absolute top-1.5 sm:top-2 right-2 sm:right-4 z-30 flex flex-col sm:flex-row items-end sm:items-center gap-1 sm:gap-3">
+    <span class="text-xs text-white font-medium sm:hidden">{{ shortDate }}</span>
+    <span class="hidden sm:inline text-xs sm:text-sm text-white font-medium">{{ todayDate }}</span>
+    <span class="text-xs sm:text-sm text-white/90 font-semibold">{{ currentHour }}</span>
+  </div>
+
+  <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#202E47]/60 via-[#202E47]/30 to-transparent z-10"></div>
+  <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#202E47]/60 via-[#202E47]/30 to-transparent z-10"></div>
+
+  @if (activeTab() === 'actions' && actionsCotees && actionsCotees.length > 0) {
+    <div class="flex gap-2 sm:gap-4 py-1.5 sm:py-2 pt-10 sm:pt-12 items-center ticker-ribbon">
+      <!-- Passe 1 -->
+      @for (action of actionsCotees; track (action?.Symbol || '') + 'a' + $index) {
+        @let variationP = parseFloat(action?.variationP || '0');
+        @let coursCloture = parseFloat(action?.coursCloture || '0');
+        @let isPositive = variationP >= 0;
+        <span
+          class="inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-4 md:px-5 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg border-2 backdrop-blur-sm min-w-fit whitespace-nowrap"
+          [style.background]="isPositive ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.15) 100%)' : 'linear-gradient(135deg, rgba(244, 63, 94, 0.2) 0%, rgba(225, 29, 72, 0.15) 100%)'"
+          [style.border-color]="isPositive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(244, 63, 94, 0.4)'"
+        >
+          <span class="font-bold text-white text-xs sm:text-sm md:text-base tracking-wide">{{ action?.Symbol || '—' }}</span>
+          <span class="text-white/90 text-xs sm:text-sm font-medium">{{ coursCloture.toLocaleString('fr-FR') }} XOF</span>
+          <span [class]="(isPositive ? 'text-emerald-300' : 'text-rose-300') + ' font-bold text-xs sm:text-sm'">
+            {{ isPositive ? '+' : '' }}{{ variationP.toFixed(2) }}%
+          </span>
+        </span>
+      }
+      <!-- Passe 2 (boucle continue) -->
+      @for (action of actionsCotees; track (action?.Symbol || '') + 'b' + $index) {
+        @let variationP = parseFloat(action?.variationP || '0');
+        @let coursCloture = parseFloat(action?.coursCloture || '0');
+        @let isPositive = variationP >= 0;
+        <span
+          class="inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-4 md:px-5 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg border-2 backdrop-blur-sm min-w-fit whitespace-nowrap"
+          [style.background]="isPositive ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.15) 100%)' : 'linear-gradient(135deg, rgba(244, 63, 94, 0.2) 0%, rgba(225, 29, 72, 0.15) 100%)'"
+          [style.border-color]="isPositive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(244, 63, 94, 0.4)'"
+        >
+          <span class="font-bold text-white text-xs sm:text-sm md:text-base tracking-wide">{{ action?.Symbol || '—' }}</span>
+          <span class="text-white/90 text-xs sm:text-sm font-medium">{{ coursCloture.toLocaleString('fr-FR') }} XOF</span>
+          <span [class]="(isPositive ? 'text-emerald-300' : 'text-rose-300') + ' font-bold text-xs sm:text-sm'">
+            {{ isPositive ? '+' : '' }}{{ variationP.toFixed(2) }}%
+          </span>
+        </span>
+      }
+    </div>
+  }
+
+  @if (activeTab() === 'obligations' && obligations && obligations.length > 0) {
+    <div class="flex gap-2 sm:gap-4 py-1.5 sm:py-2 pt-10 sm:pt-12 items-center ticker-ribbon">
+      @for (obligation of obligations; track (obligation?.Symbol || '') + 'a' + $index) {
+        @let coursJour = parseFloat(obligation?.coursJour || '0');
+        @let tauxFacial = parseFloat(obligation?.tauxFacial || '0');
+        <span
+          class="inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-4 md:px-5 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg border-2 backdrop-blur-sm min-w-fit whitespace-nowrap"
+          style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.15) 100%); border-color: rgba(59, 130, 246, 0.4);"
+        >
+          <span class="font-bold text-white text-xs sm:text-sm md:text-base tracking-wide">{{ obligation?.Symbol || '—' }}</span>
+          <span class="text-white/90 text-xs sm:text-sm font-medium">{{ coursJour.toLocaleString('fr-FR') }} XOF</span>
+          <span class="text-blue-300 font-bold text-xs sm:text-sm">Taux: {{ tauxFacial.toFixed(2) }}%</span>
+        </span>
+      }
+      @for (obligation of obligations; track (obligation?.Symbol || '') + 'b' + $index) {
+        @let coursJour = parseFloat(obligation?.coursJour || '0');
+        @let tauxFacial = parseFloat(obligation?.tauxFacial || '0');
+        <span
+          class="inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-4 md:px-5 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg border-2 backdrop-blur-sm min-w-fit whitespace-nowrap"
+          style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.15) 100%); border-color: rgba(59, 130, 246, 0.4);"
+        >
+          <span class="font-bold text-white text-xs sm:text-sm md:text-base tracking-wide">{{ obligation?.Symbol || '—' }}</span>
+          <span class="text-white/90 text-xs sm:text-sm font-medium">{{ coursJour.toLocaleString('fr-FR') }} XOF</span>
+          <span class="text-blue-300 font-bold text-xs sm:text-sm">Taux: {{ tauxFacial.toFixed(2) }}%</span>
+        </span>
+      }
+    </div>
+  }
+
+  @if (activeTab() === 'fcp' && fcpCGF && fcpCGF.length > 0) {
+    <div class="flex gap-2 sm:gap-4 py-1.5 sm:py-2 pt-10 sm:pt-12 items-center ticker-ribbon">
+      @for (fcp of fcpCGF; track ((fcp?.Titre || fcp?.Nom) || '') + 'a' + $index) {
+        @let prix = fcp?.prix ? (typeof fcp.prix === 'string' ? parseFloat(fcp.prix) : fcp.prix) : 0;
+        <span
+          class="inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-4 md:px-5 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg border-2 backdrop-blur-sm min-w-fit whitespace-nowrap"
+          style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(147, 51, 234, 0.15) 100%); border-color: rgba(168, 85, 247, 0.4);"
+        >
+          <span class="font-bold text-white text-xs sm:text-sm md:text-base tracking-wide">{{ fcp?.Titre || fcp?.Nom || '—' }}</span>
+          <span class="text-white/90 text-xs sm:text-sm font-medium">
+            {{ prix.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} XOF
+          </span>
+          <span class="text-purple-300 font-bold text-xs sm:text-sm">OPCVM</span>
+        </span>
+      }
+      @for (fcp of fcpCGF; track ((fcp?.Titre || fcp?.Nom) || '') + 'b' + $index) {
+        @let prix = fcp?.prix ? (typeof fcp.prix === 'string' ? parseFloat(fcp.prix) : fcp.prix) : 0;
+        <span
+          class="inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-4 md:px-5 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg border-2 backdrop-blur-sm min-w-fit whitespace-nowrap"
+          style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(147, 51, 234, 0.15) 100%); border-color: rgba(168, 85, 247, 0.4);"
+        >
+          <span class="font-bold text-white text-xs sm:text-sm md:text-base tracking-wide">{{ fcp?.Titre || fcp?.Nom || '—' }}</span>
+          <span class="text-white/90 text-xs sm:text-sm font-medium">
+            {{ prix.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} XOF
+          </span>
+          <span class="text-purple-300 font-bold text-xs sm:text-sm">OPCVM</span>
+        </span>
+      }
+    </div>
+  }
+
+  @if (activeTab() === 'actions' && (!actionsCotees || actionsCotees.length === 0)) {
+    <div class="flex items-center justify-center py-1.5 sm:py-2 pt-10 sm:pt-12">
+      <span class="text-xs sm:text-sm text-white/80">Chargement des données...</span>
+    </div>
+  }
+  @if (activeTab() === 'obligations' && (!obligations || obligations.length === 0)) {
+    <div class="flex items-center justify-center py-1.5 sm:py-2 pt-10 sm:pt-12">
+      <span class="text-xs sm:text-sm text-white/80">Chargement des obligations...</span>
+    </div>
+  }
+  @if (activeTab() === 'fcp' && (!fcpCGF || fcpCGF.length === 0)) {
+    <div class="flex items-center justify-center py-1.5 sm:py-2 pt-10 sm:pt-12">
+      <span class="text-xs sm:text-sm text-white/80">Chargement des OPCVM...</span>
+    </div>
+  }
+</div>

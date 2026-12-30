@@ -1,0 +1,119 @@
+// Site web CGF Gestion (Angular Fuse) — modèle Rapprochement frontend.
+// Recette et préprod. SPA Nginx, sans proxy API / Keycloak.
+
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+  }
+
+  parameters {
+    choice(name: 'ENV', choices: ['recette', 'preprod'], description: 'Cible GitOps')
+    string(name: 'TAG', defaultValue: '', description: 'Version image, ex. 0.1.0. Argo déploie ce tag.')
+    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Mettre à jour le tag image Argo CD')
+  }
+
+  environment {
+    APP_NAME     = 'cgfgestion-frontend'
+    IMAGE_REPO   = 'docker.io/devcgfbourse/cgfgestion-frontend'
+    GITOPS_REPO  = 'https://github.com/CGFBOURSE/WEBSITE-CGFGESTION-GITOPS.git'
+    GITOPS_PATH  = "apps/websitegestion/${params.ENV}/cgfgestion-frontend"
+    IMAGE_TAG    = "${params.TAG == null ? '' : params.TAG.trim()}"
+  }
+
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+
+    stage('Build image') {
+      steps {
+        sh '''
+          if [ -z "${IMAGE_TAG}" ]; then
+            echo "Indiquez le paramètre TAG, par exemple 0.1.0."
+            exit 1
+          fi
+          echo "Building ${APP_NAME} TAG=${IMAGE_TAG} COMMIT=${GIT_COMMIT} BRANCH=${GIT_BRANCH:-?} ENV=${ENV}"
+          docker build --pull --no-cache \
+            --build-arg BUILD_ID="${GIT_COMMIT}-${IMAGE_TAG}" \
+            -f deploy/docker/Dockerfile \
+            -t "${IMAGE_REPO}:${IMAGE_TAG}" \
+            -t ${IMAGE_REPO}:${GIT_COMMIT} \
+            -t ${IMAGE_REPO}:${ENV}-latest \
+            .
+        '''
+      }
+    }
+
+    stage('Verify SPA in image') {
+      steps {
+        sh '''
+          set -e
+          TMP=$(mktemp -d)
+          CID=$(docker create "${IMAGE_REPO}:${IMAGE_TAG}")
+          docker cp "${CID}:/usr/share/nginx/html" "${TMP}/html"
+          docker cp "${CID}:/etc/nginx/conf.d/default.conf" "${TMP}/default.conf"
+          docker rm "${CID}" >/dev/null
+          if [ ! -f "${TMP}/html/index.html" ]; then
+            echo "ERREUR: index.html absent dans l image."
+            rm -rf "${TMP}"; exit 1
+          fi
+          if ! grep -q "try_files" "${TMP}/default.conf"; then
+            echo "ERREUR: nginx sans try_files SPA."
+            rm -rf "${TMP}"; exit 1
+          fi
+          echo "OK: SPA Angular + nginx try_files"
+          rm -rf "${TMP}"
+        '''
+      }
+    }
+
+    stage('Push image') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-devcgfbourse', usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+          sh '''
+            echo "$REG_PASS" | docker login docker.io -u "$REG_USER" --password-stdin
+            docker push "${IMAGE_REPO}:${IMAGE_TAG}"
+            docker push ${IMAGE_REPO}:${GIT_COMMIT}
+            docker push ${IMAGE_REPO}:${ENV}-latest
+          '''
+        }
+      }
+    }
+
+    stage('Update GitOps (Argo CD)') {
+      when { expression { return params.DEPLOY } }
+      steps {
+        script {
+          def gitopsCreds = 'github-jekinss'
+          try {
+            if (scm?.userRemoteConfigs && scm.userRemoteConfigs[0]?.credentialsId) {
+              gitopsCreds = scm.userRemoteConfigs[0].credentialsId
+            }
+          } catch (ignored) {
+            echo "SCM credentialsId indisponible, fallback github-jekinss"
+          }
+          echo "GitOps clone avec credential ${gitopsCreds}"
+          dir('gitops') {
+            git branch: 'master', credentialsId: gitopsCreds, url: "${GITOPS_REPO}"
+            withCredentials([usernamePassword(credentialsId: gitopsCreds, usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
+              sh '''
+                sed -i "s|^\\([[:space:]]*tag:\\).*|\\1 \\"${IMAGE_TAG}\\"|" ${GITOPS_PATH}/values-image.yaml
+                echo "values-image.yaml après bump:"
+                cat ${GITOPS_PATH}/values-image.yaml
+                git config user.email "jenkins@cgfbourse.local"
+                git config user.name "Jenkins CGF Gestion"
+                git add ${GITOPS_PATH}/values-image.yaml
+                git commit -m "chore(${APP_NAME}): bump image to ${IMAGE_TAG} (${ENV})" || echo "no change"
+                git push https://${GIT_USER}:${GIT_PASS}@github.com/CGFBOURSE/WEBSITE-CGFGESTION-GITOPS.git HEAD:master
+              '''
+            }
+          }
+        }
+      }
+    }
+  }
+}

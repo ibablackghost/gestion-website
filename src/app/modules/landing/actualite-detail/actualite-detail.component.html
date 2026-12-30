@@ -1,0 +1,68 @@
+@if (article(); as item) {
+    <article class="cgf-page cgf-bbc cgf-article">
+        <header class="cgf-article-header">
+            <div class="mx-auto max-w-7xl px-6 lg:px-10">
+                <nav class="cgf-article-crumb" aria-label="Fil d’Ariane">
+                    <a routerLink="/actualites">Actualités</a>
+                    <span aria-hidden="true">/</span>
+                    <span>{{ categoryLabel(item.category) }}</span>
+                </nav>
+                <span class="cgf-bbc-label">{{
+                    categoryLabel(item.category)
+                }}</span>
+                <h1 class="cgf-article-title cgf-display">{{ item.title }}</h1>
+                <time class="cgf-article-date">{{ item.date }}</time>
+            </div>
+        </header>
+
+        <div class="cgf-article-hero">
+            <div class="mx-auto max-w-7xl px-6 lg:px-10">
+                <div class="cgf-article-hero__media">
+                    <img [src]="item.image" [alt]="item.title" />
+                </div>
+            </div>
+        </div>
+
+        <section class="cgf-article-body">
+            <div class="mx-auto max-w-7xl px-6 lg:px-10">
+                <div class="cgf-article-layout">
+                    <div class="cgf-article-content">
+                        <p class="cgf-article-deck">{{ item.excerpt }}</p>
+                        @for (paragraph of item.body; track paragraph) {
+                            <p>{{ paragraph }}</p>
+                        }
+                        @if (item.source) {
+                            <p class="cgf-article-source">
+                                Source : {{ item.source }}
+                            </p>
+                        }
+                        <div class="cgf-article-actions">
+                            <a routerLink="/actualites">← Toutes les actualités</a>
+                            <a routerLink="/contact">Nous contacter</a>
+                            <a routerLink="/fonds">Nos FCP</a>
+                        </div>
+                    </div>
+
+                    @if (related().length) {
+                        <aside class="cgf-article-aside" aria-label="À lire aussi">
+                            <h2 class="cgf-display">À lire aussi</h2>
+                            <ul>
+                                @for (rel of related(); track rel.slug) {
+                                    <li>
+                                        <a [routerLink]="['/actualites', rel.slug]">
+                                            <span class="cgf-bbc-label">{{
+                                                categoryLabel(rel.category)
+                                            }}</span>
+                                            <strong>{{ rel.title }}</strong>
+                                            <time>{{ rel.date }}</time>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </aside>
+                    }
+                </div>
+            </div>
+        </section>
+    </article>
+}

@@ -1,0 +1,35 @@
+<article class="cgf-page cgf-simulation">
+    <header class="cgf-page-hero">
+        <div class="cgf-page-hero__visual" aria-hidden="true"><img src="images/cgf/hero-three.jpg" alt="" /></div>
+        <div class="cgf-page-hero__content mx-auto max-w-7xl px-6 lg:px-10">
+            <p class="cgf-page-hero__crumb">Simulation</p>
+            <h1 class="cgf-page-hero__title cgf-display">Projetez votre épargne</h1>
+            <p class="cgf-page-hero__lead">Estimez le potentiel de votre placement selon le montant, la durée et votre profil.</p>
+        </div>
+    </header>
+    <section class="cgf-page-section cgf-page-section--muted">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10">
+            <div class="cgf-simulation-layout">
+                <form class="cgf-simulation-form">
+                    <h2 class="cgf-page-title cgf-display">Votre projet</h2>
+                    <label>Pays<select [(ngModel)]="country" name="country"><option>Sénégal</option><option>Côte d’Ivoire</option><option>Autre pays</option></select></label>
+                    <label>Objectif<select [(ngModel)]="objective" name="objective"><option>Préparer ma retraite</option><option>Financer un projet</option><option>Constituer une réserve</option></select></label>
+                    <label>Versement initial en FCFA<input type="number" min="0" [(ngModel)]="initialAmount" name="initialAmount" /></label>
+                    <label>Versement mensuel en FCFA<input type="number" min="0" [(ngModel)]="monthlyAmount" name="monthlyAmount" /></label>
+                    <label>Durée du placement<input type="range" min="5" max="20" [(ngModel)]="duration" name="duration" /><strong>{{ duration }} ans · minimum 5 ans</strong></label>
+                    <label>Scénario<select [(ngModel)]="profile" name="profile"><option>Prudent</option><option>Équilibré</option><option>Dynamique</option></select></label>
+                    <p class="cgf-simulation-note">Les hypothèses de rendement, les frais et la fiscalité sont à confirmer avec CGF Gestion et la conformité.</p>
+                </form>
+                <aside class="cgf-simulation-result">
+                    <span>Projection estimative</span>
+                    <strong>{{ result | number:'1.0-0' }} FCFA</strong>
+                    <p>Total versé <b>{{ invested | number:'1.0-0' }} FCFA</b></p>
+                    <p>Gain estimatif <b>{{ gain | number:'1.0-0' }} FCFA</b></p>
+                    <small>Scénario {{ profile }} · objectif {{ objective }}</small>
+                    <a routerLink="/contact" [queryParams]="{ action: 'simulation' }">Recevoir ma simulation <span>→</span></a>
+                </aside>
+            </div>
+            <p class="cgf-simulation-warning">Simulation indicative, fondée sur des hypothèses. Elle ne garantit aucun rendement et ne constitue pas un conseil en investissement. La valeur des parts peut baisser.</p>
+        </div>
+    </section>
+</article>

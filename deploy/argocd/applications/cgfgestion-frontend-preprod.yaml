@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cgfgestion-frontend-preprod
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: cgfgestion
+    cgfgestion.cgf/surface: frontend
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: websitegestion
+  source:
+    repoURL: https://github.com/CGFBOURSE/WEBSITE-CGFGESTION-GITOPS.git
+    targetRevision: master
+    path: apps/websitegestion/preprod/cgfgestion-frontend
+    helm:
+      valueFiles:
+        - values.yaml
+        - values-image.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cgfgestion-preprod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
